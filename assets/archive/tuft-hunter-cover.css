@@ -1,0 +1,30 @@
+/* Tuft Hunter: pixel-art textures made from the final KDP cover (5x8, 360 pages, cream paper).
+   Loaded last on Home and Novels so every spinning Tuft Hunter uses the real cover. */
+
+/* Home: hero book, bobbing mini and lightbox (archive.css books) */
+:root{
+  --tex-front:url("th-front.png");
+  --tex-back:url("th-back.png");
+  --tex-spine:url("th-spine.png");
+}
+
+/* Novels: shelf book and the click-to-inspect book (the unknown book keeps its own art) */
+.stage-wrapper-v3-mini:not(.book-placeholder) .face.front,
+.stage-wrapper-v3-thick:not(.book-placeholder) .face.front{
+  background-image:url("th-front.png");
+  background-size:100% 100%;
+}
+.stage-wrapper-v3-mini:not(.book-placeholder) .face.back,
+.stage-wrapper-v3-thick:not(.book-placeholder) .face.back{
+  background-image:url("th-back.png");
+  background-size:100% 100%;
+  transform:rotateY(180deg) translateZ(calc(var(--book-d) / 2));
+}
+.stage-wrapper-v3-mini:not(.book-placeholder) .face.spine,
+.stage-wrapper-v3-thick:not(.book-placeholder) .face.spine{
+  background-image:url("th-spine.png");
+  background-size:100% 100%;
+}
+
+/* keep every texture crisp, never smoothed */
+.face{image-rendering:pixelated;image-rendering:crisp-edges}
